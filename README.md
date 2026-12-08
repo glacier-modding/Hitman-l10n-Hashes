@@ -3,7 +3,7 @@
 <!-- BADGES_START -->
 ![Soundtag Completion - 100.00%](https://img.shields.io/badge/Soundtag-100.00%25-green.svg)
 ![Case Completion - 100.00%](https://img.shields.io/badge/Case-100.00%25-green.svg)
-![LINE Completion - 90.54%](https://img.shields.io/badge/LINE-90.54%25-green.svg)
+![LINE Completion - 90.58%](https://img.shields.io/badge/LINE-90.58%25-green.svg)
 <!-- BADGES_END -->
 
 This repository contains various hashes relating to l10n formats in the World of Assassination Trilogy and Absolution. These hashes include:
