@@ -1,4 +1,9 @@
 {
+    "_games": [
+        "H1",
+        "H2",
+        "H3"
+    ],
     "0019C089": "DIALOGUE_NPC_BOSCO",
     "003DFCF3": "DIALOGUE_BINGO",
     "0042F434": "DIALOGUE_BADDSG_CQHOMELESS",

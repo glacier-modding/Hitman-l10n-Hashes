@@ -1,4 +1,9 @@
 {
+    "_games": [
+        "H1",
+        "H2",
+        "H3"
+    ],
     "00427D9E": "Voiceover_Handler_Dream",
     "0613AE4B": "In-world_Speaker_HiFi_Medium",
     "065E633F": "Voiceover_Handler_AsylumPA",
