@@ -1,6 +1,5 @@
-extracted/
 scripts/*
 !scripts/*.py
-!scripts/requirements.txt
+hash_list.g2sw
 hash_list.hmla
 version.json
