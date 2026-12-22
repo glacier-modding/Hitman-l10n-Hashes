@@ -1,57 +1,88 @@
 '''
-Generates statistics for the various hash lists and places them into the README.
+Updates the completion badges in the README from `glacier-sweet hashes stats --json`.
+
+Set GLACIER_SWEET to the CLI's path if `glacier-sweet` isn't on PATH.
 '''
 
 import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import quote
 
-SOUNDTAGS = json.load(open("soundtags.json", "r"))
-CASES = json.load(open("cases.json", "r"))
-LINES = json.load(open("lines.json", "r"))
+ROOT = Path(__file__).resolve().parent.parent
+README = ROOT / "README.md"
+START_MARKER = "<!-- BADGES_START -->"
+END_MARKER = "<!-- BADGES_END -->"
 
-# From glacier-modding/Hitman-Hashes
-def generate_badge_url(label, value, colour):
-    label = label.replace(" ", "%20")
-    return f"https://img.shields.io/badge/{label}-{value}-{colour}.svg"
+KIND_LABELS = {"soundtags": "Soundtag", "cases": "Case", "lines": "LINE"}
 
-# From glacier-modding/Hitman-Hashes
-def total_completion_colour(percentage):
+def run_stats():
+    cli = os.environ.get("GLACIER_SWEET", "glacier-sweet")
+    result = subprocess.run(
+        [cli, "hashes", "stats", str(ROOT), "--json"],
+        capture_output=True,
+        text=True,
+    )
+
+    if result.returncode != 0:
+        sys.stderr.write(result.stderr)
+        sys.exit(f"{cli} hashes stats failed")
+
+    return json.loads(result.stdout)
+
+def shields_escape(text):
+    return quote(text.replace("-", "--").replace("_", "__"))
+
+def colour(percentage):
     if percentage >= 90:
         return "green"
-    elif 70 <= percentage < 90:
+    if percentage >= 70:
         return "yellow"
+    return "red"
+
+def badge(label, named, total):
+    if total == 0:
+        value, badge_colour = "n/a", "lightgrey"
     else:
-        return "red"
+        percentage = named / total * 100
+        value, badge_colour = f"{percentage:.2f}%", colour(percentage)
 
-# From glacier-modding/Hitman-Hashes
-def add_to_readme(start_marker, end_marker, addition_str):
-    with open("README.md", "r") as f:
-        content = f.read()
+    url = (
+        f"https://img.shields.io/badge/"
+        f"{shields_escape(label)}-{shields_escape(value)}-{badge_colour}.svg"
+    )
+    return f"![{label} Completion - {value}]({url})"
 
-    start_index = content.find(start_marker)
-    end_index = content.find(end_marker)
+def generate_badges(stats):
+    # Group by folder in the order the CLI gives them (sorted by path).
+    groups = {}
+    for entry in stats:
+        folder = Path(entry["path"]).parent.as_posix()
+        groups.setdefault(folder, []).append(entry)
 
-    if start_index != -1 and end_index != -1:
-        before_section = content[:start_index + len(start_marker)]
-        after_section = content[end_index:]
-        content = before_section + "\n" + addition_str + after_section
+    sections = []
+    for folder, entries in groups.items():
+        lines = []
+        for entry in entries:
+            kind = KIND_LABELS.get(entry["kind"], entry["kind"])
+            label = f"{folder} {kind}" if folder not in ("", ".") else kind
+            lines.append(badge(label, entry["named"], entry["total"]))
+        sections.append("\n".join(lines))
 
-    with open("README.md", "w", newline="\n") as f:
-        f.write(content)
+    # Blank line between folders so each folder's badges sit on one line.
+    return "\n\n".join(sections)
 
-def generate_badge(obj, name):
-    completed = 0
-    for value in obj.values():
-        if value != None:
-            completed += 1
+def update_readme(badges):
+    content = README.read_text(encoding="utf-8")
+    start = content.find(START_MARKER)
+    end = content.find(END_MARKER)
+    if start == -1 or end == -1:
+        sys.exit(f"{README} has no {START_MARKER} ... {END_MARKER} section")
 
-    completion = (completed / len(obj)) * 100
+    content = content[: start + len(START_MARKER)] + "\n" + badges + "\n" + content[end:]
+    README.write_text(content, encoding="utf-8", newline="\n")
 
-    return f"![{name} Completion - {completion:.2f}%]({generate_badge_url(name, f'{completion:.2f}%25', total_completion_colour(completion))})"
-
-badges = [
-    generate_badge(SOUNDTAGS, "Soundtag"),
-    generate_badge(CASES, "Case"),
-    generate_badge(LINES, "LINE")
-]
-
-add_to_readme("<!-- BADGES_START -->", "<!-- BADGES_END -->", "\n".join(badges) + "\n")
+update_readme(generate_badges(run_stats()))
+print("Updated README badges.")
