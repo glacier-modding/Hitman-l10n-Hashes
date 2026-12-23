@@ -1,0 +1,31 @@
+{
+    "_games": [
+        "H1"
+    ],
+    "156D1DBD": "In-world_RobotProcessed",
+    "1AD24ABB": "In-world_Telephoneprocessed",
+    "1CD54090": "In-world_Megaphoneprocessed",
+    "23619368": "In-world_Mission_Normal",
+    "2BAC7DD1": "In-world_PA_Processed_LongDistance",
+    "39488200": "In-world_Mission_Silent",
+    "3C2916B8": "In-world_Mission_UnImportant",
+    "40B8A205": "In-world_AI_HMImportant",
+    "6552373D": "In-world_Mission_OtherRoom",
+    "6B982135": "In-world_Cinematic",
+    "72A1D111": "In-world_Mission_Important",
+    "81B0931A": "In-world_AI_UnImportant",
+    "83820912": "Test_tag",
+    "941DFCF1": "In-world_Speaker_Volumetric",
+    "96DEEFB7": "In-world_Crowd_Possession",
+    "9FFEF3D8": "Voiceover_Cinematic",
+    "A01D9C8F": "In-world_Mute_LipsyncDummy",
+    "AC9A9481": "In-world_AI_Normal",
+    "ACC19C59": "Voiceover_Handler",
+    "B1BC87E2": "In-world_AI_Important",
+    "B5BC8612": "In-world_Radioprocessed",
+    "B7199547": "In-world_AI_VeryLow",
+    "BCA712DB": "In-world_Maincharacter",
+    "BD6E5A21": "In-world_PA_Processed_Volumetric",
+    "DE6CF204": "In-world_AI_CloseUp",
+    "F3F67FB6": "Voiceover_Telephoneprocessed"
+}
