@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     branches: ["master"]
-    paths: ["*/*.json"]
+    paths: ["**/*.json"]
   workflow_dispatch:
 
 permissions:
