@@ -3,7 +3,7 @@
 <!-- BADGES_START -->
 ![KNT Case Completion - 3.00%](https://img.shields.io/badge/KNT%20Case-3.00%25-red.svg)
 ![KNT LINE Completion - 0.00%](https://img.shields.io/badge/KNT%20LINE-0.00%25-red.svg)
-![KNT Soundtag Completion - 0.00%](https://img.shields.io/badge/KNT%20Soundtag-0.00%25-red.svg)
+![KNT Soundtag Completion - 100.00%](https://img.shields.io/badge/KNT%20Soundtag-100.00%25-green.svg)
 
 ![WOA Case Completion - 100.00%](https://img.shields.io/badge/WOA%20Case-100.00%25-green.svg)
 ![WOA LINE Completion - 90.58%](https://img.shields.io/badge/WOA%20LINE-90.58%25-green.svg)
