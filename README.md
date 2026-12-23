@@ -1,7 +1,7 @@
 # Game l10n Hashes
 
 <!-- BADGES_START -->
-![KNT Case Completion - 3.00%](https://img.shields.io/badge/KNT%20Case-3.00%25-red.svg)
+![KNT Case Completion - 21.00%](https://img.shields.io/badge/KNT%20Case-21.00%25-red.svg)
 ![KNT LINE Completion - 6.39%](https://img.shields.io/badge/KNT%20LINE-6.39%25-red.svg)
 ![KNT Soundtag Completion - 100.00%](https://img.shields.io/badge/KNT%20Soundtag-100.00%25-green.svg)
 
