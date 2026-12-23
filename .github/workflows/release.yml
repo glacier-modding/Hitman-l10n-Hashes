@@ -3,20 +3,36 @@ name: Release
 on:
   push:
     branches: ["master"]
-    paths: ["cases.json", "lines.json", "soundtags.json", "scripts/package.py"]
+    paths: ["*/*.json"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Release
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      - name: Install glacier-sweet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Intentionally pinned
+          TONYTOOLS_TAG: 2.0.0-pre.1
+        run: |
+          gh release download "$TONYTOOLS_TAG" --repo AnthonyFuller/tonytools-rs \
+            --pattern "glacier-sweet-linux" --dir "$RUNNER_TEMP/bin"
+          mv "$RUNNER_TEMP/bin/glacier-sweet-linux" "$RUNNER_TEMP/bin/glacier-sweet"
+          chmod +x "$RUNNER_TEMP/bin/glacier-sweet"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
       - name: Get Previous Tag
         id: previoustag
@@ -35,19 +51,20 @@ jobs:
       - name: Create Version JSON
         run: echo "{\"version\":${{ steps.newtag.outputs.numTag }}}" > version.json
 
-      - name: Install Dependencies
-        run: pip install -r scripts/requirements.txt
-
       - name: Package Hash Lists
-        run: python scripts/package.py ${{ steps.newtag.outputs.numTag }}
+        run: >
+          glacier-sweet hashes package . ${{ steps.newtag.outputs.numTag }}
+          --g2sw hash_list.g2sw --hmla hash_list.hmla
 
       - name: Create Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           prerelease: false
           tag_name: ${{ steps.newtag.outputs.tag }}
           name: ${{ steps.newtag.outputs.tag }}
+          fail_on_unmatched_files: true
           files: |
+            hash_list.g2sw
             hash_list.hmla
             version.json
 
@@ -55,7 +72,7 @@ jobs:
         run: python scripts/statistics.py
 
       - name: Update Statistics
-        uses: EndBug/add-and-commit@v9
+        uses: EndBug/add-and-commit@v11
         with:
           add: |
             README.md
