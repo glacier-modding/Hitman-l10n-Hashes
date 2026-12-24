@@ -5,13 +5,13 @@
 ![KNT LINE Completion - 6.39%](https://img.shields.io/badge/KNT%20LINE-6.39%25-red.svg)
 ![KNT Soundtag Completion - 100.00%](https://img.shields.io/badge/KNT%20Soundtag-100.00%25-green.svg)
 
-![WOA/H1 LINE Completion - 88.92%](https://img.shields.io/badge/WOA/H1%20LINE-88.92%25-yellow.svg)
+![WOA/H1 LINE Completion - 40.31%](https://img.shields.io/badge/WOA/H1%20LINE-40.31%25-red.svg)
 
-![WOA/H2 LINE Completion - 90.62%](https://img.shields.io/badge/WOA/H2%20LINE-90.62%25-green.svg)
+![WOA/H2 LINE Completion - 89.79%](https://img.shields.io/badge/WOA/H2%20LINE-89.79%25-yellow.svg)
 
-![WOA/H3 LINE Completion - 90.82%](https://img.shields.io/badge/WOA/H3%20LINE-90.82%25-green.svg)
+![WOA/H3 LINE Completion - 89.69%](https://img.shields.io/badge/WOA/H3%20LINE-89.69%25-yellow.svg)
 
-![WOA Case Completion - 100.00%](https://img.shields.io/badge/WOA%20Case-100.00%25-green.svg)
+![WOA Case Completion - 99.82%](https://img.shields.io/badge/WOA%20Case-99.82%25-green.svg)
 ![WOA Soundtag Completion - 100.00%](https://img.shields.io/badge/WOA%20Soundtag-100.00%25-green.svg)
 <!-- BADGES_END -->
 
