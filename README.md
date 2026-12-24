@@ -7,9 +7,9 @@
 
 ![WOA/H1 LINE Completion - 88.92%](https://img.shields.io/badge/WOA/H1%20LINE-88.92%25-yellow.svg)
 
-![WOA/H2 LINE Completion - 90.86%](https://img.shields.io/badge/WOA/H2%20LINE-90.86%25-green.svg)
+![WOA/H2 LINE Completion - 90.62%](https://img.shields.io/badge/WOA/H2%20LINE-90.62%25-green.svg)
 
-![WOA/H3 LINE Completion - 90.58%](https://img.shields.io/badge/WOA/H3%20LINE-90.58%25-green.svg)
+![WOA/H3 LINE Completion - 90.82%](https://img.shields.io/badge/WOA/H3%20LINE-90.82%25-green.svg)
 
 ![WOA Case Completion - 100.00%](https://img.shields.io/badge/WOA%20Case-100.00%25-green.svg)
 ![WOA Soundtag Completion - 100.00%](https://img.shields.io/badge/WOA%20Soundtag-100.00%25-green.svg)
