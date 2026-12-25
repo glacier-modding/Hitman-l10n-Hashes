@@ -5,7 +5,7 @@
 ![KNT LINE Completion - 6.39%](https://img.shields.io/badge/KNT%20LINE-6.39%25-red.svg)
 ![KNT Soundtag Completion - 100.00%](https://img.shields.io/badge/KNT%20Soundtag-100.00%25-green.svg)
 
-![WOA/H1 LINE Completion - 62.81%](https://img.shields.io/badge/WOA/H1%20LINE-62.81%25-red.svg)
+![WOA/H1 LINE Completion - 80.86%](https://img.shields.io/badge/WOA/H1%20LINE-80.86%25-yellow.svg)
 
 ![WOA/H2 LINE Completion - 89.79%](https://img.shields.io/badge/WOA/H2%20LINE-89.79%25-yellow.svg)
 
