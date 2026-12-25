@@ -11,7 +11,7 @@
 
 ![WOA/H3 LINE Completion - 89.69%](https://img.shields.io/badge/WOA/H3%20LINE-89.69%25-yellow.svg)
 
-![WOA Case Completion - 99.82%](https://img.shields.io/badge/WOA%20Case-99.82%25-green.svg)
+![WOA Case Completion - 100.00%](https://img.shields.io/badge/WOA%20Case-100.00%25-green.svg)
 ![WOA Soundtag Completion - 100.00%](https://img.shields.io/badge/WOA%20Soundtag-100.00%25-green.svg)
 <!-- BADGES_END -->
 
